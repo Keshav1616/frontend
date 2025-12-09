@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux';
 import { useCart, useApp } from '../hooks/useApp';
 import { clearCart } from '../store/cartSlice';
 import { addOrder, updateOrderStatus } from '../store/OrdersSlice';  
-import AddressManager from '../Components/AddressManager';
+import AddressManager from '../components/AddressManager';
 import { useNavigate } from 'react-router-dom';
 
 export default function CheckoutModal({ onClose }) {
