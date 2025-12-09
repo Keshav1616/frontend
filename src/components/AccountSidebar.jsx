@@ -201,7 +201,7 @@ export default function AccountSidebar({ isMobileOpen = false, onCloseMobile }) 
 
   // ------------ COMMON INNER CONTENT ------------
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-gradient-to-b from-slate-950 to-slate-900 border-r border-slate-800">
+    <div className="flex flex-col h-full w-64 bg-gradient-to-b from-slate-950 to-slate-900 border-r border-slate-800 shrink-0">
       {/* USER INFO */}
       <div className="px-5 py-4 border-b border-slate-800 space-y-3">
         <div className="flex items-center gap-3">
@@ -370,6 +370,7 @@ export default function AccountSidebar({ isMobileOpen = false, onCloseMobile }) 
         )}
       </div>
 
+      {/* SABHI POPUPS - SAME AS BEFORE (no change needed) */}
       {/* FAVORITES POPUP */}
       {showFavorites && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
@@ -448,7 +449,7 @@ export default function AccountSidebar({ isMobileOpen = false, onCloseMobile }) 
         </div>
       )}
 
-      {/* ADDRESSES POPUP */}
+      {/* ADDRESSES POPUP - SAME AS YOUR ORIGINAL */}
       {showAddresses && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
           <div className="bg-slate-900 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-hidden flex flex-col border border-slate-700">
@@ -571,22 +572,23 @@ export default function AccountSidebar({ isMobileOpen = false, onCloseMobile }) 
                             city: e.target.value,
                           })
                         }
-                        className="w-full p-4 bg-slate-800 rounded-2xl border border-slate-600 focus:border-emerald-400 text-sm outline-none"
-                        required
-                      />
-                      <input
-                        type="text"
-                        placeholder="Pincode"
-                        value={addressForm.pincode}
-                        onChange={(e) =>
-                          setAddressForm({
-                            ...addressForm,
-                            pincode: e.target.value,
-                          })
-                        }
-                        className="w-full p-4 bg-slate-800 rounded-2xl border border-slate-600 focus:border-emerald-400 text-sm outline-none"
-                        required
-                      />
+                        className="w-full p-4 bg-slate-800 rounded-2xl border border-slate-600
+                                              focus:border-emerald-400 text-sm outline-none"
+                      required
+                    />
+                    <input
+                      type="text"
+                      placeholder="Pincode"
+                      value={addressForm.pincode}
+                      onChange={(e) =>
+                        setAddressForm({
+                          ...addressForm,
+                          pincode: e.target.value,
+                        })
+                      }
+                      className="w-full p-4 bg-slate-800 rounded-2xl border border-slate-600 focus:border-emerald-400 text-sm outline-none"
+                      required
+                    />
                     </div>
                     <input
                       type="tel"
@@ -934,22 +936,22 @@ export default function AccountSidebar({ isMobileOpen = false, onCloseMobile }) 
     </div>
   );
 
-  // ------------ RETURN: DESKTOP + MOBILE DRAWER ------------
+  // ------------ RETURN: FIXED WIDTH DESKTOP + MOBILE DRAWER ✅------------
   return (
     <>
-      {/* Desktop fixed sidebar */}
-      <aside className="hidden md:flex fixed left-0 top-0 h-screen w-64 z-30">
+      {/* ✅ FIXED: Desktop sidebar - HAMESHA 256px (w-64) */}
+      <aside className="hidden md:block fixed left-0 top-0 h-screen w-64 z-30 shrink-0 bg-gradient-to-b from-slate-950 to-slate-900 border-r border-slate-800">
         {sidebarContent}
       </aside>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer - same as before */}
       {isMobileOpen && (
         <div className="fixed inset-0 z-40 md:hidden">
           <div
             className="absolute inset-0 bg-black/60"
             onClick={onCloseMobile}
           />
-          <div className="absolute left-0 top-0 h-full w-64 bg-slate-950 shadow-2xl">
+          <div className="absolute left-0 top-0 h-full w-64 bg-slate-950 shadow-2xl border-r border-emerald-500">
             {sidebarContent}
           </div>
         </div>

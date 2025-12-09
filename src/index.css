@@ -557,3 +557,70 @@
   position: relative;
   overflow: hidden;
 }
+/* ✅ SIDEBAR LAYOUT FIXED */
+@media (min-width: 768px) {
+  .md\:ml-64 {
+    margin-left: 16rem !important; /* 256px = 64*4px */
+  }
+  
+  main {
+    width: calc(100vw - 16rem) !important;
+    max-width: calc(100vw - 16rem);
+    flex: 1 !important;
+  }
+  
+  /* Sidebar fixed width */
+  .md\:w-64 {
+    width: 16rem !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+/* Popup ke time layout protect */
+body:has([class*="z-50"]) main {
+  position: relative;
+  z-index: 10;
+}
+
+/* Body scroll fix when modals open */
+body.modal-open {
+  overflow: hidden;
+}
+/* Modal open hone par body lock */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Force popup hide */
+.cart-popup.closed {
+  display: none !important;
+  opacity: 0 !important;
+  transform: scale(0.8) !important;
+}
+
+/* ✅ MODAL BODY LOCK */
+body.modal-open {
+  overflow: hidden !important;
+  position: fixed !important;
+  width: 100% !important;
+}
+
+/* Prevent body shift */
+body.modal-open::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  z-index: 9999;
+}
+@keyframes countdownPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.animate-countdown {
+  animation: countdownPulse 2s infinite;
+}
